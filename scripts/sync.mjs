@@ -41,7 +41,32 @@ for (const [model, id] of Object.entries(FORMS)) {
   catch (e) { failed++; console.error(model, e.message); for (const r of prev.booked) if (r[0] === model && r[2] >= today) booked.push(r); } // gagal -> kekalkan data lama model tu
 }
 const sort = rs => rs.filter(r => r[2] >= today).sort((x, y) => (x[0] + x[1] + x[2]).localeCompare(y[0] + y[1] + y[2]));
-const next = { booked: sort(booked), selfb: sort(prev.selfb || []), blocked: sort(prev.blocked || []) };
+// Self Book: baca Google Sheet jambatan (diterbit sebagai CSV; URL dalam secret SELFBOOK_CSV_URL).
+// Satu baris JSON setiap perubahan, id=model|start|end, "del" untuk batal, baris terakhir menang. Reason TIDAK disalin.
+function csvCells(text) { // ambil kolum A setiap baris (sokong petikan "" dan baris baru dalam petikan)
+  const out = []; let i = 0, cell = '', q = false, col = 0;
+  for (; i < text.length; i++) {
+    const c = text[i];
+    if (q) { if (c === '"') { if (text[i + 1] === '"') { cell += '"'; i++; } else q = false; } else cell += c; }
+    else if (c === '"') q = true;
+    else if (c === ',') { if (col === 0) out.push(cell); col++; cell = ''; }
+    else if (c === '\n' || c === '\r') { if (c === '\r' && text[i + 1] === '\n') i++; if (col === 0) out.push(cell); cell = ''; col = 0; }
+    else cell += c;
+  }
+  if (cell || col) { if (col === 0) out.push(cell); }
+  return out;
+}
+let selfb = prev.selfb || [];
+if (process.env.SELFBOOK_CSV_URL) {
+  try {
+    const r = await fetch(process.env.SELFBOOK_CSV_URL);
+    if (!r.ok) throw new Error('HTTP ' + r.status);
+    const m = new Map();
+    for (const c of csvCells(await r.text())) { try { const o = JSON.parse(c); if (o && o.id) m.set(o.id, o); } catch (_) {} }
+    selfb = [...m.values()].filter(o => !o.del && o.model && o.start && o.end).map(o => [o.model, o.start, o.end]);
+  } catch (e) { console.error('Self Book:', e.message, '(kekalkan data lama)'); }
+}
+const next = { booked: sort(booked), selfb: sort(selfb), blocked: sort(prev.blocked || []) };
 const same = JSON.stringify([next.booked, next.selfb, next.blocked]) === JSON.stringify([prev.booked, prev.selfb, prev.blocked]);
 if (!same) {
   next.updated = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 16);

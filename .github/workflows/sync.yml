@@ -20,6 +20,7 @@ jobs:
       - name: Tarik Tally setiap minit (5 pusingan sebelum run seterusnya)
         env:
           TALLY_API_KEY: ${{ secrets.TALLY_API_KEY }}
+          SELFBOOK_CSV_URL: ${{ secrets.SELFBOOK_CSV_URL }}
         run: |
           git config user.name "ia.lensa sync"
           git config user.email "sync@users.noreply.github.com"
