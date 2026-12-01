@@ -5,7 +5,7 @@
  */
 const FORMS = { R10: 'woP78M', R50B: 'wbQ8M0', R50BR: 'wLA412', M50: 'w4yka5', P3: 'nrxPEo', NANO: 'ODvLMa' };
 const TALLY_CACHE_SEC = 120;  // sandaran jika webhook Tally terlepas (padam/ubah submission tak hantar webhook). 6 form x 720 = ~4,300 panggilan/hari
-const RESP_CACHE_SEC = 3;     // gabung banyak client dalam 3 saat jadi satu pengiraan
+const RESP_CACHE_SEC = 1;     // gabung banyak client dalam 1 saat jadi satu pengiraan
 
 // Tally webhook (Form submitted) memanggil URL ini dengan POST: kosongkan cache supaya tempahan baharu muncul serta-merta
 function doPost() {
