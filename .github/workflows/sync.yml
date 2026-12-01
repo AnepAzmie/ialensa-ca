@@ -25,15 +25,18 @@ jobs:
           git config user.name "ia.lensa sync"
           git config user.email "sync@users.noreply.github.com"
           for i in 1 2 3 4 5; do
+            # sentiasa mula daripada main terkini (elak konflik gabung); data.json dijana semula daripada Tally + Sheet
+            git fetch -q origin main && git reset -q --hard origin/main
             node scripts/sync.mjs || echo "pusingan $i gagal"
             TODAY=$(TZ=Asia/Kuala_Lumpur date +%F)
             # heartbeat harian supaya GitHub tak matikan jadual selepas 60 hari tiada aktiviti
             if [ "$(cat heartbeat.txt 2>/dev/null)" != "$TODAY" ]; then echo "$TODAY" > heartbeat.txt; fi
+            # jangan sekali-kali commit data.json yang bukan JSON sah
+            node -e "const d=JSON.parse(require('fs').readFileSync('data.json','utf8'));if(!Array.isArray(d.booked))throw 0" || { git checkout -q -- data.json; echo "data.json tidak sah, dibatalkan"; }
             if [ -n "$(git status --porcelain)" ]; then
               git add data.json heartbeat.txt
-              git commit -m "sync: data tempahan terkini"
-              git pull --rebase -q origin main || true
-              git push -q origin HEAD:main || echo "push gagal"
+              git commit -q -m "sync: data tempahan terkini"
+              git push -q origin HEAD:main || echo "push gagal (perlumbaan), cuba pusingan seterusnya"
             fi
             [ $i -lt 5 ] && sleep 60
           done
