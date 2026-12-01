@@ -1,0 +1,70 @@
+/**
+ * ia.lensa Camera Availability: backend automatik (Google Apps Script web app).
+ * Terikat pada Sheet "ia.lensa Self Book sync". Pulangkan JSON: {updated, booked, selfb}.
+ * Hanya model + tarikh. Tiada nama/telefon/IC. Tally API key disimpan dalam Script Properties (TALLY_API_KEY).
+ */
+const FORMS = { R10: 'woP78M', R50B: 'wbQ8M0', R50BR: 'wLA412', M50: 'w4yka5', P3: 'nrxPEo', NANO: 'ODvLMa' };
+const TALLY_CACHE_SEC = 45; // had kuota UrlFetch percuma 20,000/hari: 6 form x (86400/45) = ~11,500
+
+function doGet() {
+  const today = Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
+  const out = {
+    updated: Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', "yyyy-MM-dd'T'HH:mm:ss"),
+    booked: tallyBooked_(today),
+    selfb: selfBook_(today),
+  };
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+}
+
+// Tempahan Tally (di-cache 45 saat; kalau Tally gagal, guna data baik terakhir)
+function tallyBooked_(today) {
+  const cache = CacheService.getScriptCache(), props = PropertiesService.getScriptProperties();
+  const hit = cache.get('booked');
+  if (hit) return JSON.parse(hit).filter(function (r) { return r[2] >= today; });
+  const key = props.getProperty('TALLY_API_KEY');
+  const booked = [];
+  Object.keys(FORMS).forEach(function (model) {
+    let rows = null;
+    try { rows = pullForm_(FORMS[model], key, today); } catch (e) {}
+    if (rows === null) { // gagal -> data lama model tu
+      const old = props.getProperty('last_' + model);
+      rows = old ? JSON.parse(old) : [];
+    } else props.setProperty('last_' + model, JSON.stringify(rows));
+    rows.forEach(function (r) { booked.push([model, r[0], r[1]]); });
+  });
+  booked.sort(function (a, b) { return (a[0] + a[1] + a[2]).localeCompare(b[0] + b[1] + b[2]); });
+  cache.put('booked', JSON.stringify(booked), TALLY_CACHE_SEC);
+  return booked.filter(function (r) { return r[2] >= today; });
+}
+
+function pullForm_(formId, key, today) {
+  const rows = [];
+  for (let page = 1; page <= 20; page++) {
+    const res = UrlFetchApp.fetch('https://api.tally.so/forms/' + formId + '/submissions?page=' + page + '&limit=500&filter=completed',
+      { headers: { Authorization: 'Bearer ' + key }, muteHttpExceptions: true });
+    if (res.getResponseCode() !== 200) throw new Error('HTTP ' + res.getResponseCode());
+    const j = JSON.parse(res.getContentText()), p = j.data || j;
+    const dq = (p.questions || []).filter(function (q) { return q.type === 'INPUT_DATE'; }).map(function (q) { return q.id; });
+    (p.submissions || []).forEach(function (s) {
+      const a = {};
+      (s.responses || []).forEach(function (x) { a[x.questionId] = x.answer; });
+      const start = a[dq[0]], end = a[dq[1]] || start;
+      if (start && end && end >= today) rows.push([start, end]);
+    });
+    if (!p.hasMore) break;
+  }
+  return rows;
+}
+
+// Self Book: baca terus Sheet (tiada cache), baris terakhir bagi id yang sama menang, "del" = batal
+function selfBook_(today) {
+  const vals = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].getRange('A:A').getValues();
+  const m = {};
+  vals.forEach(function (row) {
+    try { const o = JSON.parse(row[0]); if (o && o.id) m[o.id] = o; } catch (e) {}
+  });
+  return Object.keys(m).map(function (k) { return m[k]; })
+    .filter(function (o) { return !o.del && o.model && o.start && o.end && o.end >= today; })
+    .map(function (o) { return [o.model, o.start, o.end]; })
+    .sort(function (a, b) { return (a[0] + a[1] + a[2]).localeCompare(b[0] + b[1] + b[2]); });
+}

@@ -432,12 +432,17 @@ const idle=window.requestIdleCallback?(f=>requestIdleCallback(f,{timeout:1500}))
 if(document.readyState==='complete')idle(buildCat);else window.addEventListener('load',()=>idle(buildCat));
 setTimeout(buildCat,2500);
 render();
-// Data tempahan: dimuat dari data.json (dikemas kini automatik dari Tally oleh GitHub Action ~setiap minit)
-async function loadData(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json();
-  if(!d||!Array.isArray(d.booked))return;
-  const k=JSON.stringify([d.booked,d.selfb||[],d.blocked||[]]);if(k===loadData.k)return;loadData.k=k;
-  DATA.booked=d.booked;DATA.selfb=d.selfb||[];DATA.blocked=d.blocked||[];DATA.updated=d.updated;render()}catch(e){}}
-loadData();setInterval(loadData,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadData()});
+// Data tempahan. Sumber utama: Google Apps Script (Tally + Sheet Self Book, kemas kini hampir serta-merta).
+// Sandaran: data.json (dikemas GitHub Action). Isi API di bawah dengan URL web app (...script.google.com/macros/s/.../exec).
+const API='';
+async function getJson(u){const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
+async function loadData(){let d=null;
+  if(API){try{const j=await getJson(API);if(j&&Array.isArray(j.booked)&&Array.isArray(j.selfb))d={booked:j.booked,selfb:j.selfb,blocked:DATA.blocked||[],updated:j.updated}}catch(e){}}
+  if(!d){try{const j=await getJson('data.json');if(j&&Array.isArray(j.booked))d={booked:j.booked,selfb:j.selfb||[],blocked:j.blocked||[],updated:j.updated}}catch(e){}}
+  if(!d)return;
+  const k=JSON.stringify([d.booked,d.selfb,d.blocked]);if(k===loadData.k)return;loadData.k=k;
+  DATA.booked=d.booked;DATA.selfb=d.selfb;DATA.blocked=d.blocked;DATA.updated=d.updated;render()}
+loadData();setInterval(loadData,API?15000:60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadData()});
 })();
 </script>
 <style>
