@@ -1,0 +1,39 @@
+name: Sync Tally
+on:
+  schedule:
+    - cron: '*/5 * * * *'
+  workflow_dispatch:
+concurrency:
+  group: sync-tally
+  cancel-in-progress: false
+permissions:
+  contents: write
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 8
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 20
+      - name: Tarik Tally setiap minit (5 pusingan sebelum run seterusnya)
+        env:
+          TALLY_API_KEY: ${{ secrets.TALLY_API_KEY }}
+        run: |
+          git config user.name "ia.lensa sync"
+          git config user.email "sync@users.noreply.github.com"
+          for i in 1 2 3 4 5; do
+            node scripts/sync.mjs || echo "pusingan $i gagal"
+            TODAY=$(TZ=Asia/Kuala_Lumpur date +%F)
+            # heartbeat harian supaya GitHub tak matikan jadual selepas 60 hari tiada aktiviti
+            if [ "$(cat heartbeat.txt 2>/dev/null)" != "$TODAY" ]; then echo "$TODAY" > heartbeat.txt; fi
+            if [ -n "$(git status --porcelain)" ]; then
+              git add data.json heartbeat.txt
+              git commit -m "sync: data tempahan terkini"
+              git pull --rebase -q origin main || true
+              git push -q origin HEAD:main || echo "push gagal"
+            fi
+            [ $i -lt 5 ] && sleep 60
+          done
+          exit 0

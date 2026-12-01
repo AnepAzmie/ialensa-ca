@@ -1,0 +1,567 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Camera Availability | ia.lensa</title>
+<meta name="description" content="Check ia.lensa camera availability and book via WhatsApp.">
+<meta name="theme-color" content="#0b0307">
+<link rel="icon" href="logo-ialensa.png">
+<style>html{-webkit-text-size-adjust:100%}body{margin:0;background:#0b0307}img{max-width:100%}[hidden]{display:none!important}</style>
+</head><body>
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap">
+<style>
+/* Layout: single centred column on a deep maroon "glass" world; calendar is the hero. Deliberately one dark look. */
+:root{
+  --bg0:#0b0307; --bg1:#1a0610; --bg2:#3a0b1c;
+  --glass:rgba(255,255,255,.08); --glass-hi:rgba(255,255,255,.14); --edge:rgba(255,255,255,.18);
+  --ink:#ffffff; --muted:rgba(255,255,255,.62); --faint:rgba(255,255,255,.28);
+  --ok:#7af5a4; --okdot:#5ef08f; --bk:#ff7d91; --bkdot:#ff6b81; --gold:#ffc56b;
+  --f:'Inter',-apple-system,BlinkMacSystemFont,'Segoe UI',system-ui,sans-serif;
+  color-scheme:dark;
+}
+*{box-sizing:border-box}
+html,body{min-height:100%}
+body{margin:0;font-family:var(--f);color:var(--ink);background:var(--bg0);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+.bgfx{position:fixed;inset:0;z-index:0;pointer-events:none;background:radial-gradient(120% 70% at 50% 0%,var(--bg2) 0%,var(--bg1) 55%,var(--bg0) 100%)}
+.bgfx i{position:absolute;border-radius:50%;filter:blur(80px)}
+.bgfx .o1{width:70vw;height:70vw;max-width:620px;max-height:620px;left:-20vw;top:8vh;background:#8f1d3f;opacity:.7}
+.bgfx .o2{width:60vw;height:60vw;max-width:560px;max-height:560px;right:-18vw;top:45vh;background:#c2416b;opacity:.45}
+.bgfx .o3{width:55vw;height:55vw;max-width:520px;max-height:520px;left:20vw;bottom:-20vh;background:#e08a3c;opacity:.3}
+.wrap{position:relative;z-index:1;max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:40px 56px;display:flex;flex-direction:column;align-items:center}
+.logo{height:clamp(34px,7vw,52px);width:auto;filter:drop-shadow(0 4px 16px rgba(0,0,0,.45))}
+.eyebrow{margin-top:22px;font-size:clamp(11px,2.6vw,15px);font-weight:600;letter-spacing:.42em;color:var(--muted);text-align:center;padding-left:.42em}
+h1{margin:8px 0 0;font-size:clamp(40px,11vw,84px);font-weight:800;letter-spacing:-.04em;line-height:1.02;text-align:center;
+  background:linear-gradient(180deg,#fff 0%,#f4dbe3 55%,#c98aa0 100%);-webkit-background-clip:text;background-clip:text;color:transparent;text-wrap:balance}
+.glass{background:linear-gradient(160deg,var(--glass-hi),rgba(255,255,255,.04));border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%)}
+.seg{margin-top:24px;display:flex;gap:4px;padding:4px;border-radius:999px;max-width:100%;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch;scroll-snap-type:x proximity;
+  -webkit-mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%);mask-image:linear-gradient(90deg,transparent 0,#000 18px,#000 calc(100% - 18px),transparent 100%)}
+.seg::-webkit-scrollbar{display:none}
+@media (hover:hover) and (pointer:fine){.seg{cursor:grab}.seg.drag{cursor:grabbing;scroll-snap-type:none;user-select:none}.seg.drag button{cursor:grabbing}}
+.seg button{scroll-snap-align:center;flex:none;appearance:none;border:0;background:transparent;color:var(--muted);font:600 14px var(--f);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.seg button.on{background:rgba(255,255,255,.92);color:#2a0a16}
+.hint{margin-top:10px;font-size:14px;color:var(--muted);text-align:center}
+.chips{margin-top:22px;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+@media (min-width:640px){.chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.chip{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:76px;padding:12px 10px;
+  font:600 15px var(--f);color:var(--ink);background:linear-gradient(160deg,var(--glass-hi),rgba(255,255,255,.04));border:1px solid var(--edge);border-radius:20px;cursor:pointer;text-align:center;
+  -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:box-shadow .25s,background .25s,color .25s,transform .15s}
+.chip small{font-size:11px;font-weight:600;letter-spacing:.18em;color:var(--muted)}
+.chip:active{transform:scale(.97)}
+.chip.on{background:#fff;color:#2a0a16;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 28px rgba(255,170,200,.5)}
+.chip.on small{color:#8a3b55}
+.calsec{display:none;width:100%;flex-direction:column;align-items:center;scroll-margin-top:12px}
+.calsec.show{display:flex;animation:rise .45s cubic-bezier(.2,.8,.2,1)}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.calsec h2{margin:30px 0 0;font-size:clamp(30px,8vw,56px);font-weight:800;letter-spacing:-.04em;line-height:1.05;text-align:center;
+  background:linear-gradient(180deg,#fff 0%,#f4dbe3 55%,#c98aa0 100%);-webkit-background-clip:text;background-clip:text;color:transparent}
+.calsec .camname{margin-top:6px;font-size:13px;font-weight:600;letter-spacing:.2em;color:var(--muted);text-transform:uppercase;text-align:center}
+@media (prefers-reduced-motion: reduce){.calsec.show{animation:none}}
+.legend{margin-top:16px;display:flex;flex-wrap:wrap;justify-content:center;gap:8px}
+.lp{display:flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;font-size:12px;font-weight:600;letter-spacing:.06em}
+.dot{width:9px;height:9px;border-radius:50%}
+.d-ok{background:var(--okdot);box-shadow:0 0 10px var(--okdot)}.d-bk{background:var(--bkdot);box-shadow:0 0 10px var(--bkdot)}.d-na{background:var(--faint)}
+.panel{margin-top:20px;width:100%;padding:12px;border-radius:28px;box-shadow:0 30px 80px rgba(0,0,0,.45),inset 0 1px 0 rgba(255,255,255,.22)}
+.dh,.grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.dh div{text-align:center;font-size:11px;font-weight:600;letter-spacing:.12em;color:var(--muted);padding:8px 0 10px}
+.cell{appearance:none;font:inherit;color:inherit;text-align:center;position:relative;min-width:0;min-height:112px;border-radius:14px;border:1px solid rgba(255,255,255,.12);
+  background:rgba(255,255,255,.07);display:flex;align-items:center;justify-content:center;padding:8px 2px;min-height:144px;cursor:pointer}
+.cell.out{background:rgba(255,255,255,.02);border-color:rgba(255,255,255,.04);cursor:default}
+.cell.past{background:rgba(255,255,255,.035)}
+.cell.today{background:rgba(255,255,255,.16);border-color:rgba(255,255,255,.5);box-shadow:0 0 22px rgba(255,140,170,.35)}
+.cell:focus-visible,.chip:focus-visible,.seg button:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.n{position:absolute;top:7px;left:9px;font-size:13px;font-weight:700}
+.cell.past .n,.cell.out .n{color:var(--faint)}
+.cams{display:flex;flex-direction:column;align-items:center;gap:2px;width:100%}
+.c{font-size:10px;font-weight:600;line-height:1.25;white-space:nowrap}
+.c .lf{display:none}
+.ok{color:var(--ok)}.bk{color:var(--bk)}.na{color:var(--faint)}
+.badge{font-size:11px;font-weight:700;padding:5px 9px;border-radius:999px;white-space:nowrap}
+.cell.f-ok{background:rgba(94,240,143,.14);border-color:rgba(94,240,143,.35)}.cell.f-ok .badge{color:var(--ok);background:rgba(94,240,143,.14)}
+.cell.f-bk{background:rgba(255,107,129,.14);border-color:rgba(255,107,129,.35)}.cell.f-bk .badge{color:var(--bk);background:rgba(255,107,129,.16)}
+.cell.f-na .badge{color:var(--faint)}
+.cell.inr{background:rgba(255,197,107,.22);border-color:rgba(255,197,107,.55)}.cell.inr .badge{color:#ffe2b0;background:rgba(255,197,107,.2)}
+.cell.sel{background:#fff;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 26px rgba(255,197,107,.55)}.cell.sel .n{color:#2a0a16}.cell.sel .badge{color:#2a0a16;background:rgba(42,10,22,.08)}
+.pickhint{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
+body.hasbar .wrap{padding-bottom:300px}
+.bar{position:fixed;left:0;right:0;bottom:0;z-index:20;display:flex;justify-content:center;padding:0 10px max(10px,env(safe-area-inset-bottom,0px));pointer-events:none;transform:translateY(110%);transition:transform .35s cubic-bezier(.2,.8,.2,1)}
+.bar.show{transform:none}
+body.guest .wrap{padding-bottom:120px} /* elak notis "Sign in" platform tindih foot (ikon social) */
+body.guest.hasbar .wrap{padding-bottom:340px} /* bar+notis serentak: specificity lagi tinggi, menang atas dua rule atas */
+body.guest .bar .in{margin-bottom:84px} /* elak notis "Sign in" platform tindih butang Book Now */
+.bar .in{pointer-events:auto;width:min(100%,520px);border-radius:24px;padding:14px 16px 16px;background:linear-gradient(160deg,rgba(70,20,40,.82),rgba(30,8,18,.9));border:1px solid var(--edge);
+  -webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);box-shadow:0 -10px 50px rgba(0,0,0,.5)}
+.bar .top{display:flex;align-items:flex-start;justify-content:space-between;gap:10px}
+.bar .what{font-weight:700;font-size:16px;line-height:1.25}.bar .when{font-size:13px;color:var(--muted);margin-top:2px}
+.bar .x{appearance:none;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:#fff;border-radius:999px;font:600 12px var(--f);padding:7px 12px;cursor:pointer;flex:none}
+.combo{display:flex;gap:6px;margin-top:10px}.combo button{flex:1;appearance:none;border:1px solid var(--edge);background:rgba(255,255,255,.06);color:#fff;font:600 13px var(--f);padding:8px 4px;border-radius:12px;cursor:pointer}
+.combo button.on{background:#fff;color:#2a0a16;border-color:#fff}
+.price{margin-top:10px;border-top:1px solid rgba(255,255,255,.12);padding-top:8px;font-size:13.5px}
+.price .r{display:flex;justify-content:space-between;gap:10px;padding:3px 0;color:rgba(255,255,255,.85)}
+.price .r.t{font-weight:800;font-size:15.5px;color:#fff;border-top:1px dashed rgba(255,255,255,.18);margin-top:4px;padding-top:7px}
+.price .r.t span:last-child{color:var(--gold)}
+.price .note{margin-top:6px;font-size:11.5px;color:var(--muted);line-height:1.4}
+.bar .wa{margin-top:12px;width:100%}
+.bar .wa.off{background:rgba(255,255,255,.14);color:rgba(255,255,255,.6);box-shadow:none}
+.bar .top{align-items:center;margin-bottom:6px}
+.pr{display:flex;align-items:center;gap:10px;padding:5px 0;font-size:14px;min-height:34px}
+.pr span{width:56px;flex:none;font-size:11px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.pr b{font-weight:600}.pr em{font-style:normal;font-size:12.5px;color:var(--gold);margin-left:auto}.pr i{font-style:normal;color:var(--muted);font-size:13px}
+.pr select{margin-left:auto;appearance:none;-webkit-appearance:none;font:600 13px var(--f);color:#2a0a16;background:#fff;border:0;border-radius:999px;padding:7px 26px 7px 12px;cursor:pointer;
+  background-image:linear-gradient(45deg,transparent 50%,#2a0a16 50%),linear-gradient(135deg,#2a0a16 50%,transparent 50%);background-position:calc(100% - 14px) 50%,calc(100% - 9px) 50%;background-size:5px 5px;background-repeat:no-repeat}
+.pr select:invalid,.pr select.empty{color:#8a3b55}
+.warn{margin-top:6px;font-size:12px;line-height:1.4;color:#ffe2b0;background:rgba(255,197,107,.12);border:1px solid rgba(255,197,107,.3);border-radius:12px;padding:8px 10px}
+.toast{position:fixed;left:50%;top:18px;z-index:30;transform:translate(-50%,-20px);opacity:0;transition:.3s;background:rgba(255,107,129,.95);color:#fff;font:600 13px var(--f);padding:10px 16px;border-radius:999px;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center}
+.toast.show{opacity:1;transform:translate(-50%,0)}
+@media (max-width:639px){
+  .chips{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .chip{min-height:50px;padding:7px 4px;gap:1px;font-size:13px;line-height:1.2;border-radius:14px}
+  .chip small{font-size:9px;letter-spacing:.14em}
+  .panel{padding:8px;border-radius:22px}.dh,.grid{gap:4px}.dh div{font-size:10px;letter-spacing:.06em;padding:6px 0 8px}
+  .cell{min-height:54px;padding:22px 1px 6px;border-radius:11px;align-items:flex-end}
+  .n{top:6px;left:0;right:0;text-align:center;font-size:13px}
+  .badge{font-size:0;padding:0;width:7px;height:7px;border-radius:50%;background:currentColor}
+  .cell.f-ok .badge{background:var(--ok);box-shadow:0 0 8px var(--ok)}.cell.f-bk .badge{background:var(--bk)}
+  .cell.inr .badge{background:#ffc56b}
+  .cell.sel .badge{font-size:8.5px;font-weight:800;letter-spacing:.02em;width:auto;height:auto;padding:2px 3px;border-radius:6px;background:rgba(42,10,22,.08)}
+}
+@media (min-width:640px){
+  .panel{padding:18px;border-radius:36px}.dh,.grid{gap:9px}
+  .cell{min-height:150px;border-radius:18px;padding:10px 4px}.n{font-size:16px;top:9px;left:12px}
+  .c{font-size:12px}.dh div{font-size:12px}
+}
+@media (min-width:640px){.c{font-size:11px}}
+@media (min-width:880px){.c .lf{display:inline}.c .ls{display:none}.c{font-size:9.5px;letter-spacing:-.01em}.cams{gap:3px}}
+.foot{margin-top:32px;text-align:center;display:flex;flex-direction:column;gap:10px;align-items:center}
+.slogan{font-size:clamp(20px,5vw,30px);font-weight:700;letter-spacing:-.01em;text-wrap:balance}.slogan span{color:var(--gold)}
+.sub{font-size:13px;color:var(--muted)}
+.wa{margin-top:8px;display:inline-flex;align-items:center;justify-content:center;gap:10px;background:#25d366;color:#05230f;text-decoration:none;font-weight:700;font-size:16px;padding:14px 26px;border-radius:999px;box-shadow:0 10px 30px rgba(37,211,102,.35);width:min(100%,340px)}
+.wa svg{width:22px;height:22px;fill:currentColor}
+.social{display:flex;gap:14px;justify-content:center;margin-top:6px}
+.social a{width:52px;height:52px;border-radius:50%;display:flex;align-items:center;justify-content:center;color:#fff;background:var(--glass);border:1px solid var(--edge);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px)}
+.social svg{width:24px;height:24px}
+.links{display:flex;gap:10px;flex-wrap:wrap;justify-content:center;margin-top:6px}
+.links a{color:#2a0a16;background:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:11px 20px;border-radius:999px}
+.links a.alt{background:var(--glass);color:#fff;border:1px solid var(--edge)}
+.sheet{position:fixed;inset:0;z-index:20;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);display:flex;align-items:flex-end;justify-content:center}
+.sheet .pane{width:100%;max-width:520px;margin:0 auto;border-radius:26px 26px 0 0;padding:22px max(18px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) max(18px,env(safe-area-inset-left,0px));background:rgba(40,12,24,.88)}
+@media (min-width:640px){.sheet{align-items:center}.sheet .pane{border-radius:26px}}
+.sheet h2{margin:0 0 14px;font-size:24px;letter-spacing:-.02em}
+.srow{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid rgba(255,255,255,.1);font-size:15px}
+.srow:last-of-type{border-bottom:0}
+.pill{font-size:12px;font-weight:700;padding:5px 10px;border-radius:999px}
+.pill.ok{background:rgba(94,240,143,.14)}.pill.bk{background:rgba(255,107,129,.16)}.pill.na{background:rgba(255,255,255,.08)}
+.close{margin-top:16px;width:100%;appearance:none;border:1px solid var(--edge);background:var(--glass);color:#fff;font:600 15px var(--f);padding:13px;border-radius:999px;cursor:pointer}
+.catbtn{position:absolute;top:max(14px,env(safe-area-inset-top,0px));right:max(16px,env(safe-area-inset-right,0px));z-index:3;appearance:none;display:inline-flex;align-items:center;gap:8px;color:#fff;font:600 14px var(--f);padding:10px 16px;border-radius:999px;cursor:pointer;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+.catbtn svg{width:18px;height:18px}
+.catbtn.spin svg{animation:synspin .8s linear infinite}
+@keyframes synspin{to{transform:rotate(360deg)}}
+@media (prefers-reduced-motion: reduce){.catbtn.spin svg{animation:none}}
+.catbtn .short{display:none}
+@media (max-width:520px){.catbtn{padding:9px 12px;font-size:13px}.catbtn .long{display:none}.catbtn .short{display:inline}}
+.ownbar{position:absolute;top:max(14px,env(safe-area-inset-top,0px));left:max(14px,env(safe-area-inset-left,0px));z-index:3;display:flex;gap:8px}
+.ownbar .catbtn{position:static}
+.ownbar{right:max(14px,env(safe-area-inset-right,0px));pointer-events:none}.ownbar .catbtn{pointer-events:auto}
+.ownbar #selfbook{position:absolute;left:50%;top:0;transform:translateX(-50%);width:max-content;white-space:nowrap}
+.wrap{padding-top:84px}
+.legend{flex-wrap:nowrap;gap:5px;max-width:100%}
+.lp{padding:6px 9px;font-size:10px;gap:5px;letter-spacing:.04em;white-space:nowrap}
+.lp .dot{width:7px;height:7px}
+@media (min-width:640px){.legend{gap:8px}.lp{padding:7px 14px;font-size:12px;gap:8px}}
+.cell.f-sb{background:rgba(59,22,110,.75);border-color:rgba(124,58,237,.6)}.cell.f-sb .badge{color:#ddd6fe;background:rgba(91,33,182,.55)}
+.d-sb{background:#6d28d9;box-shadow:0 0 10px #6d28d9}
+.sbf{display:flex;flex-direction:column;gap:12px}
+.sbf label{display:flex;flex-direction:column;gap:6px;font-size:13px;font-weight:600;color:var(--muted)}
+.sbf select,.sbf input{width:100%;height:44px;padding:0 14px;border-radius:12px;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:#fff;font:500 15px var(--f);-webkit-appearance:none;appearance:none}
+.sbf input[type=date]::-webkit-calendar-picker-indicator{filter:invert(1);opacity:.7}
+.sbf select option{background:#2a0a16}
+.sbf .g2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.sbf .save{appearance:none;border:0;background:#5b21b6;color:#fff;font:700 15px var(--f);padding:13px;border-radius:999px;cursor:pointer}
+@media (max-width:639px){.cell.f-sb .badge{background:#a78bfa}}
+.cat{position:fixed;inset:0;z-index:30;background:rgba(10,3,7,.82);-webkit-backdrop-filter:blur(18px);backdrop-filter:blur(18px);display:flex;flex-direction:column}
+.cat-h{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:max(14px,env(safe-area-inset-top,0px)) max(16px,env(safe-area-inset-right,0px)) 10px max(16px,env(safe-area-inset-left,0px))}
+.cat-h b{font-size:18px;letter-spacing:-.01em}
+.cat-x{appearance:none;width:40px;height:40px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);color:#fff;font-size:20px;cursor:pointer}
+.cat-s{flex:1;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none;gap:0}
+.cat-s::-webkit-scrollbar{display:none}
+.cat-p{flex:0 0 100%;scroll-snap-align:center;display:flex;align-items:center;justify-content:center;padding:4px 16px}
+.cat[hidden]{display:none!important}
+.cat-p{position:relative}
+.cat-p::before{content:"";position:absolute;left:50%;top:50%;width:30px;height:30px;margin:-15px 0 0 -15px;border-radius:50%;border:3px solid rgba(255,255,255,.18);border-top-color:#fff;animation:catspin .8s linear infinite}
+@keyframes catspin{to{transform:rotate(360deg)}}
+.cat-p img{position:relative;z-index:1;max-width:min(100%,560px);max-height:100%;width:auto;height:auto;border-radius:18px;box-shadow:0 20px 60px rgba(0,0,0,.5);object-fit:contain}
+.cat-f{display:flex;flex-direction:column;align-items:center;gap:12px;padding:12px 16px calc(18px + env(safe-area-inset-bottom,0px))}
+.cat-d{display:flex;gap:7px}.cat-d i{width:7px;height:7px;border-radius:50%;background:rgba(255,255,255,.3);transition:width .2s,background .2s}.cat-d i.on{width:20px;border-radius:4px;background:#fff}
+.cat-nav{display:flex;gap:10px}
+.cat-nav button{appearance:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--edge);background:var(--glass);color:#fff;font-size:18px;cursor:pointer}
+@media (max-width:640px){.cat-nav{display:none}}@media (prefers-reduced-motion: reduce){.chip{transition:none}}
+</style>
+
+<div class="bgfx" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
+<main class="wrap">
+  <button class="catbtn glass" id="catbtn" aria-label="Lihat kamera dan harga"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="long">Cameras &amp; Rates</span><span class="short">Rates</span></button>
+  <div class="ownbar"><button class="catbtn glass" id="synctally" style="display:none" aria-label="Sync Tally"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span class="long">Sync Tally</span><span class="short">Sync</span></button><button class="catbtn glass" id="selfbook" style="display:none" aria-label="Self Book"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M10 15h4"/></svg><span class="long">Self Book</span><span class="short">Self Book</span></button></div>
+  <img class="logo" src="logo-ialensa.png" alt="ia.lensa">
+  <div class="eyebrow">CAMERA AVAILABILITY</div>
+  <h1>Pick a camera</h1>
+  <div class="hint">Tap a camera to see its calendar</div>
+  <div class="chips" id="chips" aria-label="Pilih kamera"></div>
+  <div class="calsec" id="calsec">
+  <h2 id="mtitle">&nbsp;</h2>
+  <div class="camname" id="camname"></div>
+  <div class="seg glass" id="seg" role="tablist" aria-label="Pilih bulan"></div>
+  <div class="legend"><span class="lp glass"><span class="dot d-ok"></span>AVAILABLE</span><span class="lp glass"><span class="dot d-bk"></span>BOOKED</span><span class="lp glass"><span class="dot d-na"></span>UNAVAILABLE</span><span class="lp glass" id="legsb" hidden><span class="dot d-sb"></span>SELF BOOK</span></div>
+  <section class="panel glass" aria-label="Kalendar">
+    <div class="dh"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div>
+    <div class="grid" id="grid"></div>
+  </section>
+  <div class="pickhint">Tap your pickup date, then your return date. 1 day = 24 hours.</div>
+  </div>
+  <div class="foot">
+    <div class="slogan">Rent with us. <span>Keep the moment.</span></div>
+    <div class="sub">@ia.lensa · Segamat · Labis · Jementah</div>
+    <a class="wa" id="wa" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>Book via WhatsApp</a>    <div class="social">
+      <a href="https://www.instagram.com/ia.lensa/" target="_blank" rel="noopener" aria-label="Instagram @ia.lensa"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="1.8"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></svg></a>
+      <a href="https://www.tiktok.com/@ia.lensa" target="_blank" rel="noopener" aria-label="TikTok @ia.lensa"><svg viewBox="0 0 24 24" aria-hidden="true"><path fill="currentColor" d="M16.6 3c.3 2.2 1.6 3.6 3.9 3.8v2.7a7 7 0 0 1-3.8-1.2v6.2a5.6 5.6 0 1 1-5.6-5.6c.3 0 .6 0 .9.1v2.8a2.9 2.9 0 1 0 2 2.7V3h2.6Z"/></svg></a>
+    </div>
+  </div>
+</main>
+<div id="sheet-host"></div>
+<div class="bar" id="bar" aria-live="polite"><div class="in" id="barin"></div></div>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+(function(){
+const DATA={"updated":"2026-11-23T13:10","booked":[["M50","2026-11-23","2026-11-28"],["R50BR","2026-11-29","2026-11-29"],["R50B","2026-12-04","2026-12-06"],["M50","2026-12-21","2026-12-24"],["R50BR","2026-12-25","2026-12-27"]],"selfb":[["R50B","2026-11-22","2026-11-28"]],"blocked":[]};
+const CAMS=[['R10','R10','R10','CANON'],['R50B','R50 (Black)','R50H','CANON'],['R50BR','R50 (Brown)','R50C','CANON'],['M50','M50 Mark ii','M50','CANON'],['P3','Osmo Pocket 3','P3','DJI'],['NANO','Osmo Nano','Nano','DJI']];
+const MONTHS=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pad=n=>String(n).padStart(2,'0');
+const ymd=d=>d.getFullYear()+'-'+pad(d.getMonth()+1)+'-'+pad(d.getDate());
+const parse=s=>{const [y,m,d]=s.split('-').map(Number);return new Date(y,m-1,d)};
+const T=ymd(new Date()); // tarikh "today" dikira live tiap page load/refresh, bukan hardcode
+let DB=null,OWNER=false,RAWBK=new Map(),MCP=null,snapOk;const snapReady=new Promise(r=>snapOk=r); // live sync state (diisi oleh liveBoot di bawah)
+const addD=(ds,n)=>{const d=parse(ds);d.setDate(d.getDate()+n);return ymd(d)};
+// Tempahan [ambil, pulang]: semua hari dari ambil hingga pulang dikira Booked (keputusan Anep 18 Nov 2026:
+// hari pulang TIDAK boleh dibuat pickup oleh client lain).
+const inBlk=(id,ds)=>DATA.blocked.some(r=>r[0]===id&&r[1]<=ds&&ds<=r[2]);
+const inBk=(id,ds)=>DATA.booked.some(r=>r[0]===id&&r[1]<=ds&&ds<=r[2]);
+const inSb=(id,ds)=>(DATA.selfb||[]).some(r=>r[0]===id&&r[1]<=ds&&ds<=r[2]);
+// Self Book: owner nampak ungu 'sb', client nampak merah 'bk' macam tempahan biasa
+const st=(id,ds)=>ds<T?'na':inBlk(id,ds)?'na':inSb(id,ds)?(OWNER?'sb':'bk'):inBk(id,ds)?'bk':'ok';
+// Julat baru [X,Y] bertembung jika bertindih (termasuk hari ambil & pulang) dengan tempahan / self book
+const clash=(id,X,Y)=>[...DATA.booked,...DATA.blocked,...(DATA.selfb||[])].some(r=>r[0]===id&&X<=r[2]&&r[1]<=Y);
+const t0=parse(T);const months=[];{let d=new Date(t0.getFullYear(),t0.getMonth(),1);while(months.length<18){months.push(ymd(d).slice(0,7));d=new Date(d.getFullYear(),d.getMonth()+1,1)}} // rolling 18 bulan dari hari ini, auto masuk tahun baru
+const WA='https://wa.me/60183450259?text='+encodeURIComponent('Hi ia.lensa, saya nak rent kamera!');
+// Rates ikut #CATALOG ia.lensa 2026: [1-3 hari, 4+ hari] per hari
+const RATES={R10:[85,75],R50B:[70,60],R50BR:[70,60],M50:[55,45],NANO:[50,40],P3:{1:[60,50],2:[75,65],3:[85,75]}};
+const SEC_DEP=100;
+let cur=months[0],filt='',selA='',selB='',combo=1,ptime='';
+const nDays=(a,b)=>Math.round((parse(b)-parse(a))/864e5);
+const DOW=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'];
+const dmy=ds=>{const d=parse(ds);return d.getDate()+' '+MONTHS[d.getMonth()]+' '+d.getFullYear()};
+const dshort=ds=>{const d=parse(ds);return DOW[d.getDay()]+', '+d.getDate()+' '+MONTHS[d.getMonth()].slice(0,3)+' '+d.getFullYear()};
+const TIMES=[];for(let m=8*60;m<=23*60;m+=30){const h=Math.floor(m/60),mm=m%60,h12=((h+11)%12)+1;TIMES.push(h12+':'+pad(mm)+(h<12?' AM':' PM'))}
+const rm=n=>'RM'+n.toLocaleString('en-MY');
+let tt;function toast(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(tt);tt=setTimeout(()=>t.classList.remove('show'),2800)}
+function bar(){const b=document.getElementById('bar');
+  if(!filt||!selA){b.classList.remove('show');document.body.classList.remove('hasbar');return}
+  const cam=CAMS.find(c=>c[0]===filt),isP3=filt==='P3',name=cam[1]+(isP3?' (Combo '+combo+')':'');
+  const days=selB?nDays(selA,selB):0,r=isP3?RATES.P3[combo]:RATES[filt],rate=days<=3?r[0]:r[1],rent=rate*days;
+  const by=ptime?'by '+ptime:'by pickup time';
+  const msg='Hi ia.lensa, saya nak rent kamera '+name+'.\nPickup: '+dmy(selA)+', '+ptime+'\nReturn: '+(selB?dmy(selB):'')+', sebelum '+ptime+'\nTempoh: '+days+' hari';
+  const ready=selB&&ptime;
+  const el=document.getElementById('barin'),prevH=el.offsetHeight;
+  el.innerHTML=`<div class="top"><div class="what">${cam[3]} ${name}</div><button class="x" id="barx">Clear</button></div>
+    <div class="pr"><span>Pickup</span><b>${dshort(selA)}</b><select id="ptime" aria-label="Pickup time"><option value="">Time…</option>${TIMES.map(t=>`<option${t===ptime?' selected':''}>${t}</option>`).join('')}</select></div>
+    <div class="pr"><span>Return</span>${selB?`<b>${dshort(selB)}</b><em>${by}</em>`:`<i>Tap your return date on the calendar</i>`}</div>
+    ${isP3?`<div class="combo" role="group" aria-label="Combo">${[1,2,3].map(k=>`<button data-combo="${k}" class="${k===combo?'on':''}" aria-pressed="${k===combo}">Combo ${k}</button>`).join('')}</div>`:''}
+    ${selB?`<div class="price"><div class="r"><span>Rental (${days} day${days>1?'s':''} × ${rm(rate)})</span><span>${rm(rent)}</span></div>
+    <div class="r"><span>Security deposit (refundable)</span><span>${rm(SEC_DEP)}</span></div>
+    <div class="r t"><span>Estimated total</span><span>${rm(rent+SEC_DEP)}</span></div>
+    <div class="note">1 day = 24 hours. Estimated price only. Add-ons, COD and final price will be confirmed with admin via WhatsApp.</div></div>`:''}
+    <a class="wa${ready?'':' off'}" ${ready?`href="https://wa.me/60183450259?text=${encodeURIComponent(msg)}" target="_blank" rel="noopener"`:'href="#" data-notready="1"'}><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8s-.4-.1-.6.1-.7.8-.8 1-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4a.5.5 0 0 0 0-.4l-.8-1.9c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6a2.7 2.7 0 0 0 1.8-1.3 2.2 2.2 0 0 0 .2-1.3c-.1-.1-.3-.2-.6-.3Z"/></svg>Book Now</a>
+    ${OWNER?`<button id="barblock" style="margin-top:8px;width:100%;appearance:none;border:1px solid var(--edge);background:rgba(255,255,255,.08);color:#fff;font:600 14px var(--f);padding:11px;border-radius:999px;cursor:pointer">Block ${dshort(selA)}${selB?' – '+dshort(selB):''} (Self Book)</button>`:''}`;
+  // FLIP: elak panel "melompat" bila tinggi bar berubah (tambah Combo/harga/Book Now)
+  const newH=el.scrollHeight,reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if(prevH&&!reduced&&Math.abs(newH-prevH)>1){
+    el.style.height=prevH+'px';el.style.overflow='hidden';
+    requestAnimationFrame(()=>{el.style.transition='height .45s cubic-bezier(.2,.8,.2,1)';el.style.height=newH+'px'});
+    el.addEventListener('transitionend',function te(e){if(e.propertyName!=='height')return;el.style.transition='';el.style.height='';el.style.overflow='';el.removeEventListener('transitionend',te)})
+  }
+  b.classList.add('show');document.body.classList.add('hasbar')}
+function render(){
+  document.getElementById('chips').innerHTML=CAMS.map(c=>`<button class="chip${filt===c[0]?' on':''}" data-c="${c[0]}" aria-pressed="${filt===c[0]}" aria-controls="calsec"><small>${c[3]}</small>${c[1]}</button>`).join('');
+  if(!filt)return;
+  const cam=CAMS.find(c=>c[0]===filt);document.getElementById('camname').textContent=cam[3]+' '+cam[1];
+  const first=parse(cur+'-01');document.getElementById('mtitle').textContent=MONTHS[first.getMonth()]+' '+first.getFullYear();
+  const seg=document.getElementById('seg');const keep=seg.scrollLeft;
+  seg.innerHTML=months.map(m=>{const d=parse(m+'-01');return `<button role="tab" aria-selected="${m===cur}" class="${m===cur?'on':''}" data-m="${m}">${MONTHS[d.getMonth()].slice(0,3)} ${d.getFullYear()}</button>`}).join('');
+  seg.scrollLeft=keep;const on=seg.querySelector('.on');if(on){const l=on.offsetLeft-seg.clientWidth/2+on.clientWidth/2;seg.scrollTo({left:l,behavior:'smooth'})}
+  const last=new Date(first.getFullYear(),first.getMonth()+1,0);const rows=Math.ceil((first.getDay()+last.getDate())/7);
+  const start=new Date(first);start.setDate(1-first.getDay());let h='';
+  for(let i=0;i<rows*7;i++){const d=new Date(start);d.setDate(start.getDate()+i);const ds=ymd(d),inM=d.getMonth()===first.getMonth(),past=inM&&ds<T;
+    let cls='cell'+(!inM?' out':'')+(past?' past':'')+(ds===T?' today':''),inner='';
+    let attr='tabindex="-1" disabled';
+    if(inM){const s=past?'na':st(filt,ds);cls+=' f-'+s;
+      let lab=s==='ok'?'Available':s==='sb'?'Self Book':'Booked';
+      if(ds===selA){cls+=' sel';lab='Pickup'}else if(selB&&ds===selB){cls+=' sel';lab='Return'}else if(selB&&ds>selA&&ds<selB)cls+=' inr';
+      inner=s==='na'?'':`<span class="badge">${lab}</span>`;
+      if(s!=='na')attr=`data-d="${ds}" aria-pressed="${cls.includes(' sel')||cls.includes(' inr')}"`}
+    h+=`<button class="${cls}" ${attr} aria-label="${ds}"><span class="n">${d.getDate()}</span>${inner}</button>`}
+  document.getElementById('grid').innerHTML=h;bar();
+}
+// iOS Safari: pastikan tap di kawasan kosong sampai ke document (perlukan handler pada elemen)
+document.querySelector('main.wrap').addEventListener('click',()=>{});document.body.addEventListener('click',()=>{});
+function closeCam(){filt='';selA='';selB='';combo=1;ptime='';document.getElementById('calsec').classList.remove('show');render();bar()}
+async function doBlock(){
+  if(!DB||!filt||!selA)return;
+  const end=selB||selA;
+  try{await DB.collection('bookings').doc('self-'+filt+'-'+end).set({model:filt,start:selA,end,selfBook:true})}catch(e){toast('Gagal block');return}
+  sbPush({model:filt,start:selA,end},false);
+  selA='';selB='';ptime='';toast('Diblock dalam Camera Availability');render()
+}
+function openSelfBook(){
+  const host=document.getElementById('sheet-host');
+  host.innerHTML=`<div class="sheet" id="sbsheet"><div class="pane glass"><h2>Self Book</h2>
+   <form class="sbf" id="sbf"><label>Camera<select id="sbm" required><option value="">Choose…</option>${CAMS.map(c=>`<option value="${c[0]}"${c[0]===filt?' selected':''}>${c[3]} ${c[1]}</option>`).join('')}</select></label>
+   <div class="g2"><label>From<input type="date" id="sbs" required min="${T}" value="${selA||T}"></label><label>To<input type="date" id="sbe" required min="${T}" value="${selB||selA||T}"></label></div>
+   <label>Reason<input id="sbr" placeholder="e.g. service, personal use"></label>
+   <button class="save" type="submit">Save</button><button class="close" type="button" id="sbx">Close</button></form></div></div>`;
+  const close=()=>{host.innerHTML=''};
+  document.getElementById('sbx').onclick=close;
+  document.getElementById('sbsheet').addEventListener('click',e=>{if(e.target.id==='sbsheet')close()});
+  document.getElementById('sbf').addEventListener('submit',async e=>{e.preventDefault();
+    const model=document.getElementById('sbm').value,start=document.getElementById('sbs').value,end=document.getElementById('sbe').value,reason=document.getElementById('sbr').value.trim();
+    if(!model||!start||!end){toast('Fill in camera and dates.');return}
+    if(end<start){toast('"To" must be on or after "From".');return}
+    try{await DB.collection('bookings').doc('self-'+model+'-'+start+'-'+end).set({model,start,end,selfBook:true,reason})}catch(err){toast('Not saved');return}
+    sbPush({model,start,end,reason},false);
+    close();toast('Self Book saved');if(!filt||filt!==model){filt=model;document.getElementById('calsec').classList.add('show')}cur=start.slice(0,7);render()})
+}
+const SB_SHEET='1e15fEcCV4ZAK0GKRUMmG1aVTHXoKRTOyia9TJmRZwcQ'; // Google Sheet jambatan Self Book HQ <-> Camera Availability (db artifact tak boleh dikongsi)
+const sbKey=x=>x.model+'|'+x.start+'|'+x.end;
+async function sbRows(){const r=await MCP.callTool('Google Sheets','get_values',{spreadsheetId:SB_SHEET,range:'A1:A'},{cache:false});let p=r.payload;if(typeof p==='string')p=JSON.parse(p);if(p&&p.content)p=p.content;
+  const m=new Map();for(const [c] of (p&&p.values)||[]){try{const o=JSON.parse(c);if(o&&o.id)m.set(o.id,o)}catch(_){}}return [...m.values()]} // baris terakhir bagi id sama menang
+function sbPush(o,del){if(!MCP||!OWNER)return Promise.resolve();return MCP.callTool('Google Sheets','append_values',{spreadsheetId:SB_SHEET,range:'A1',values:[[JSON.stringify({id:sbKey(o),model:o.model,start:o.start,end:o.end,reason:o.reason||'',del:!!del})]]},{cache:false}).catch(()=>toast('Self Book not synced to HQ'))}
+let sbBusy=false;
+async function sbPull(){if(sbBusy||!MCP||!DB||!OWNER)return;sbBusy=true;
+  try{await snapReady;const rows=await sbRows(),seen=new Map(rows.map(r=>[r.id,r])),have=new Set();
+    for(const x of [...RAWBK.values()].filter(r=>r.selfBook&&r.start&&r.end)){const k=sbKey(x),r=seen.get(k);
+      if(r&&r.del){try{await DB.collection('bookings').doc(x.id).delete()}catch(_){}continue}
+      if(have.has(k))continue;have.add(k);if(!r)sbPush(x,false)}
+    for(const r of rows)if(!r.del&&!have.has(r.id)){have.add(r.id);try{await DB.collection('bookings').doc('self-'+r.model+'-'+r.start+'-'+r.end).set({model:r.model,start:r.start,end:r.end,selfBook:true,reason:r.reason||''})}catch(_){}}}
+  catch(e){}finally{sbBusy=false}}
+document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')sbPull()});
+async function cancelBooking(camId,ds){
+  if(!DB)return;
+  const hits=[...RAWBK.values()].filter(r=>r.model===camId&&r.start<=ds&&ds<=r.end),ids=hits.map(r=>r.id);
+  if(!ids.length)return;
+  if(!confirm('Batalkan tempahan '+camId+' ('+ds+')?\nIni padam dari Camera Availability sahaja — HQ tak terjejas.'))return;
+  for(const id of ids){try{await DB.collection('bookings').doc(id).delete()}catch(e){}}
+  hits.filter(r=>r.selfBook).forEach(r=>sbPush(r,true));
+  toast('Dibatalkan dari Camera Availability')
+}
+function pick(ds){const s0=st(filt,ds);if(OWNER&&(s0==='bk'||s0==='sb')){cancelBooking(filt,ds);return}
+  const ok=s0==='ok';
+  if(!selA||selB||ds<selA){if(!ok){toast('This date is already booked.');return}selA=ds;selB='';}
+  else if(ds===selA){selA='';}
+  else if(clash(filt,selA,ds)){toast('Camera is booked within those dates. Choose an earlier return date.');return}
+  else selB=ds;
+  render();
+  if(selA)keepCellVisible();
+}
+// Pastikan tarikh dipilih tak tertutup bar bawah — dikira semula (bukan agak delay) lepas
+// bar betul-betul habis slide-in ATAU habis membesar (FLIP), jadi tepat tak kira kelajuan device.
+function keepCellVisible(){
+  const bar=document.getElementById('bar'),sels=document.querySelectorAll('.cell.sel');
+  if(!sels.length||!bar.classList.contains('show'))return;
+  const sel=sels[sels.length-1],overlap=sel.getBoundingClientRect().bottom-bar.getBoundingClientRect().top;
+  if(overlap>0)window.scrollBy({top:overlap+16,behavior:'smooth'})
+}
+document.getElementById('bar').addEventListener('transitionend',e=>{if(e.propertyName==='transform')keepCellVisible()});
+document.getElementById('barin').addEventListener('transitionend',e=>{if(e.propertyName==='height')keepCellVisible()});
+document.addEventListener('click',e=>{const m=e.target.closest('[data-m]');if(m){cur=m.dataset.m;render();return}
+  if(e.target.closest('#barx')){selA='';selB='';render();return}
+  if(e.target.closest('#barblock')){doBlock();return}
+  const k=e.target.closest('[data-combo]');if(k){combo=+k.dataset.combo;bar();return}
+  if(e.target.closest('[data-notready]')){e.preventDefault();toast(!selB?'Tap your return date first.':'Choose your pickup time first.');if(selB)document.getElementById('ptime').focus();return}
+  const c=e.target.closest('[data-c]');if(c&&filt===c.dataset.c){closeCam();return}
+  if(!c&&filt&&!e.target.closest('#calsec,#bar,#sheet-host,#catbtn,.cat,a,button,select,input,label')){closeCam();return}
+  if(c){const first=!filt;if(filt!==c.dataset.c){selA='';selB='';combo=1}filt=c.dataset.c;render();const sec=document.getElementById('calsec');
+    if(first){sec.classList.add('show');setTimeout(()=>sec.scrollIntoView({behavior:'smooth',block:'start'}),60)}return}
+  const d=e.target.closest('[data-d]');if(d)pick(d.dataset.d)});
+// Bar bulan: boleh klik & tarik guna mouse, dan scroll wheel biasa gerak ke kiri/kanan (PC)
+(function(){const seg=document.getElementById('seg');let down=false,sx=0,sl=0,moved=false;
+  seg.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button!==0)return;down=true;moved=false;sx=e.clientX;sl=seg.scrollLeft});
+  window.addEventListener('pointermove',e=>{if(!down)return;const dx=e.clientX-sx;if(Math.abs(dx)>4){moved=true;seg.classList.add('drag')}if(moved){seg.scrollLeft=sl-dx;e.preventDefault()}});
+  window.addEventListener('pointerup',()=>{if(!down)return;down=false;seg.classList.remove('drag')});
+  seg.addEventListener('click',e=>{if(moved){e.stopPropagation();e.preventDefault();moved=false}},true);
+  seg.addEventListener('wheel',e=>{if(Math.abs(e.deltaY)>Math.abs(e.deltaX)&&seg.scrollWidth>seg.clientWidth){seg.scrollLeft+=e.deltaY;e.preventDefault()}},{passive:false});
+  seg.addEventListener('dragstart',e=>e.preventDefault())})();
+document.addEventListener('change',e=>{if(e.target.id==='ptime'){ptime=e.target.value;bar()}});
+document.addEventListener('keydown',e=>{if(e.key==='Escape')document.getElementById('sheet-host').innerHTML=''});
+document.getElementById('wa').href=WA;
+const CAT=Array.from({length:10},(_,i)=>'katalog/p'+(i+1)+'.jpg'); // cuba sampai p10.jpg; yang tak wujud auto-hilang (lihat onerror)
+// Katalog dibina SEKALI di belakang tabir (tersembunyi) semasa page dibuka, supaya gambar dah siap dimuat
+// bila client tekan "Cameras & Rates". Butang cuma tunjuk / sorok, tak muat semula.
+let catEl=null,catDots=[],catS=null;
+function buildCat(){if(catEl)return catEl;
+  catEl=document.createElement('div');catEl.className='cat';catEl.hidden=true;catEl.setAttribute('role','dialog');catEl.setAttribute('aria-modal','true');catEl.setAttribute('aria-label','Cameras and rates');
+  catEl.innerHTML=`<div class="cat-h"><b>Cameras &amp; Rates</b><button class="cat-x" id="catx" aria-label="Close">✕</button></div>
+   <div class="cat-s" id="cats">${CAT.map((src,i)=>`<div class="cat-p" data-i="${i}"><img src="${src}" alt="ia.lensa catalog ${i+1}" decoding="async" fetchpriority="${i?'low':'high'}"></div>`).join('')}</div>
+   <div class="cat-f"><div class="cat-nav"><button id="catp" aria-label="Previous">‹</button><button id="catn" aria-label="Next">›</button></div><div class="cat-d" id="catd">${CAT.map((_,i)=>`<i class="${i?'':'on'}" data-i="${i}"></i>`).join('')}</div><a class="wa" href="${WA}" target="_blank" rel="noopener">Book via WhatsApp</a></div>`;
+  document.body.appendChild(catEl);
+  catS=catEl.querySelector('#cats');catDots=[...catEl.querySelectorAll('#catd i')];
+  catEl.querySelectorAll('.cat-p img').forEach(im=>{
+    im.addEventListener('error',()=>{ // fail tiada di katalog/ -> buang slide & dot ni je, tak pecahkan carousel
+      const p=im.closest('.cat-p'),i=p.dataset.i,d=catEl.querySelector(`#catd i[data-i="${i}"]`);
+      p.remove();if(d)d.remove();catDots=[...catEl.querySelectorAll('#catd i')];
+      if(catDots[0])catDots[0].classList.add('on')},{once:true});
+    if(im.decode)im.decode().catch(()=>{})});
+  const idx=()=>Math.round(catS.scrollLeft/catS.clientWidth);
+  catS.addEventListener('scroll',()=>{const k=idx();catDots.forEach((d,i)=>d.classList.toggle('on',i===k))},{passive:true});
+  const go=d=>catS.scrollTo({left:(idx()+d)*catS.clientWidth,behavior:'smooth'});
+  catEl.querySelector('#catp').onclick=()=>go(-1);catEl.querySelector('#catn').onclick=()=>go(1);
+  catEl.querySelector('#catx').onclick=closeCat;
+  return catEl}
+function openCat(){buildCat();catEl.hidden=false;catS.scrollLeft=0;catDots.forEach((d,i)=>d.classList.toggle('on',i===0));document.body.style.overflow='hidden'}
+function closeCat(){if(catEl&&!catEl.hidden){catEl.hidden=true;document.body.style.overflow=''}}
+document.addEventListener('keydown',e=>{if(e.key==='Escape')closeCat()});
+document.getElementById('catbtn').onclick=openCat;
+['pointerdown','touchstart','mouseenter','focus'].forEach(ev=>document.getElementById('catbtn').addEventListener(ev,buildCat,{passive:true,once:true}));
+const idle=window.requestIdleCallback?(f=>requestIdleCallback(f,{timeout:1500})):(f=>setTimeout(f,300));
+if(document.readyState==='complete')idle(buildCat);else window.addEventListener('load',()=>idle(buildCat));
+setTimeout(buildCat,2500);
+render();
+// Data tempahan: dimuat dari data.json (dikemas kini automatik dari Tally oleh GitHub Action ~setiap minit)
+async function loadData(){try{const r=await fetch('data.json?t='+Date.now(),{cache:'no-store'});if(!r.ok)return;const d=await r.json();
+  if(!d||!Array.isArray(d.booked))return;
+  const k=JSON.stringify([d.booked,d.selfb||[],d.blocked||[]]);if(k===loadData.k)return;loadData.k=k;
+  DATA.booked=d.booked;DATA.selfb=d.selfb||[];DATA.blocked=d.blocked||[];DATA.updated=d.updated;render()}catch(e){}}
+loadData();setInterval(loadData,60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadData()});
+})();
+</script>
+<style>
+.ptr{position:fixed;left:50%;top:0;z-index:60;width:40px;height:40px;margin-left:-20px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:linear-gradient(160deg,var(--glass-hi),rgba(255,255,255,.04));border:1px solid var(--edge);-webkit-backdrop-filter:blur(28px) saturate(160%);backdrop-filter:blur(28px) saturate(160%);
+  color:#fff;box-shadow:0 8px 24px rgba(0,0,0,.35);transform:translateY(-60px);opacity:0;pointer-events:none}
+.ptr svg{width:20px;height:20px;transition:transform .2s}
+.ptr.go svg{transform:rotate(180deg)}
+.ptr.back{transition:transform .25s,opacity .25s}
+.ptr.spin svg{animation:ptrspin .8s linear infinite}
+@keyframes ptrspin{to{transform:rotate(360deg)}}
+</style>
+<script>
+// Tarik ke bawah (dari paling atas) untuk refresh
+(function(){
+  const TH=70,MAX=110;let y0=null,x0=0,dy=0,live=false;
+  const ind=document.createElement('div');ind.className='ptr';ind.setAttribute('aria-hidden','true');
+  ind.innerHTML='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg>';
+  document.body.appendChild(ind);
+  const atTop=()=>(window.scrollY||document.documentElement.scrollTop||0)<=0;
+  const busy=t=>{const h=document.getElementById('sheet-host');return (h&&h.children.length)||document.querySelector('.cat:not([hidden]),.gs-list')||t.closest('input,textarea,select,.seg,#bar,.drop-b')};
+  const pull=d=>{const p=Math.min(d*.5,MAX);ind.style.transform=`translateY(${p-40}px)`;ind.style.opacity=Math.min(1,p/50);ind.classList.toggle('go',p>=TH)};
+  const reset=()=>{ind.classList.add('back');ind.classList.remove('go');ind.style.transform='';ind.style.opacity='';setTimeout(()=>ind.classList.remove('back'),260)};
+  addEventListener('touchstart',e=>{y0=null;live=false;if(e.touches.length!==1||!atTop()||busy(e.target))return;y0=e.touches[0].clientY;x0=e.touches[0].clientX;dy=0},{passive:true});
+  addEventListener('touchmove',e=>{if(y0===null)return;const t=e.touches[0];dy=t.clientY-y0;
+    if(!live){if(Math.abs(t.clientX-x0)>Math.abs(dy)||dy<=0||!atTop()){if(Math.abs(dy)>8||Math.abs(t.clientX-x0)>8)y0=null;return}if(dy<8)return;live=true}
+    if(dy<=0){pull(0);return}if(e.cancelable)e.preventDefault();pull(dy)},{passive:false});
+  addEventListener('touchend',()=>{if(!live){y0=null;return}live=false;y0=null;
+    if(Math.min(dy*.5,MAX)>=TH){ind.classList.add('back','spin');ind.classList.remove('go');ind.style.transform='translateY(24px)';ind.style.opacity='1';setTimeout(()=>{try{location.reload()}catch(_){}},800);
+    // tunggu 1 pusingan penuh (.8s) habis dulu baru reload, elak spin terpotong
+    setTimeout(()=>{ind.classList.remove('spin');reset()},4000)}else reset()});
+  addEventListener('touchcancel',()=>{if(live)reset();live=false;y0=null});
+})();
+</script>
+<!-- ia.lensa: dropdown kaca + glow bila tekan (dikongsi HQ & Jadual). Salin blok ni ke hujung kedua-dua fail. -->
+<style>
+/* Glow lembut bila tekan mana-mana butang / chip / pautan butang */
+button:not(:disabled):active,.btn:active,.chip:active,a.wa:active,a.waic:active,nav.tabs a:active,.cell:not(:disabled):active{
+  box-shadow:0 0 0 1px rgba(255,205,225,.55),0 0 22px rgba(255,165,200,.55)!important;text-shadow:0 0 12px rgba(255,200,225,.7)}
+select.gs-on{cursor:pointer}
+@media (hover:none){select.gs-on{pointer-events:none}}
+select.gs-glow{animation:gsGlow .7s ease-out}
+@keyframes gsGlow{0%{box-shadow:0 0 0 1px rgba(255,205,225,.8),0 0 26px rgba(255,165,200,.75)}100%{box-shadow:0 0 0 0 rgba(255,205,225,0),0 0 0 rgba(255,165,200,0)}}
+.gs-list{position:fixed;z-index:100;min-width:220px;max-width:calc(100vw - 24px);overflow-y:auto;overflow-x:hidden;scrollbar-width:thin;scrollbar-color:rgba(255,255,255,.3) transparent;overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+  padding:6px;border-radius:18px;border:1px solid rgba(255,255,255,.2);
+  background:linear-gradient(160deg,rgba(80,24,46,.62),rgba(30,8,18,.72));-webkit-backdrop-filter:blur(26px) saturate(170%);backdrop-filter:blur(26px) saturate(170%);
+  box-shadow:0 24px 60px rgba(0,0,0,.5),inset 0 1px 0 rgba(255,255,255,.18);color:#fff;font-family:inherit;
+  transform-origin:top center;animation:gsIn .16s ease-out}
+.gs-list.up{transform-origin:bottom center}
+@keyframes gsIn{from{transform:scale(.94) translateY(-4px)}to{transform:none}}
+.gs-opt{display:flex;align-items:center;gap:10px;width:100%;appearance:none;border:0;background:transparent;color:inherit;font:inherit;font-size:15px;font-weight:500;
+  text-align:left;padding:11px 14px;border-radius:12px;cursor:pointer;line-height:1.25;white-space:nowrap}
+.gs-opt:hover,.gs-opt.kb{background:rgba(255,255,255,.08)}
+.gs-opt.sel{background:rgba(255,255,255,.16);font-weight:700}
+.gs-opt.sel::after{content:"✓";margin-left:auto;font-weight:700;color:#ffd6e4}
+.gs-opt.now{color:#ffe2b0}
+.gs-opt .gs-tag{font-size:10.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:rgba(255,197,107,.18);border:1px solid rgba(255,197,107,.45);color:#ffd99a;white-space:nowrap}
+.gs-opt:active{box-shadow:0 0 0 1px rgba(255,205,225,.6),0 0 22px rgba(255,165,200,.6)!important;text-shadow:0 0 12px rgba(255,200,225,.8);background:rgba(255,255,255,.2)}
+.gs-opt[disabled]{opacity:.4;pointer-events:none}
+</style>
+<script>
+// Dropdown kaca: <select> asal KEKAL dalam page (nilai, gaya & event tak berubah). Kita cuma ganti senarai pilihan
+// yang keluar dengan panel kaca, kemudian set nilai select & hantar event 'input' + 'change' (bubbles) macam pilihan biasa.
+(function(){
+  const NOWM=(()=>{const d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')})();
+  let list=null,cur=null,kb=-1,supp;
+  document.addEventListener('touchstart',()=>{},{passive:true}); // iOS: hidupkan gaya :active (glow bila tekan)
+  const tag=()=>document.querySelectorAll('select:not(.gs-on)').forEach(s=>s.classList.add('gs-on'));
+  tag();new MutationObserver(tag).observe(document.documentElement,{childList:true,subtree:true});
+  const visible=r=>r.width>0&&r.height>0;
+  function hitSelect(x,y){for(const s of document.querySelectorAll('select.gs-on')){if(s.disabled)continue;const r=s.getBoundingClientRect();if(visible(r)&&x>=r.left&&x<=r.right&&y>=r.top&&y<=r.bottom)return s}return null}
+  function close(refocus){if(!list)return;const s=cur;list.remove();list=null;cur=null;kb=-1;if(refocus&&s)try{s.focus({preventScroll:true})}catch(_){}}
+  function choose(i){const s=cur;if(!s)return;const o=s.options[i];close(false);if(!o||o.disabled)return;
+    if(s.selectedIndex!==i){s.selectedIndex=i;s.dispatchEvent(new Event('input',{bubbles:true}));s.dispatchEvent(new Event('change',{bubbles:true}))}
+    if(s.isConnected){s.classList.remove('gs-glow');void s.offsetWidth;s.classList.add('gs-glow');setTimeout(()=>s.classList.remove('gs-glow'),750)}}
+  function mark(){if(!list)return;[...list.children].forEach((b,i)=>b.classList.toggle('kb',i===kb));const b=list.children[kb];if(b)b.scrollIntoView({block:'nearest'})}
+  function open(s){close(false);cur=s;
+    list=document.createElement('div');list.className='gs-list';list.setAttribute('role','listbox');
+    [...s.options].forEach((o,i)=>{const b=document.createElement('button');b.type='button';b.className='gs-opt';b.setAttribute('role','option');
+      if(o.disabled)b.disabled=true;if(i===s.selectedIndex){b.classList.add('sel');b.setAttribute('aria-selected','true')}
+      const t=document.createElement('span');t.textContent=o.textContent;b.appendChild(t);
+      if(/^\d{4}-\d{2}$/.test(o.value)&&o.value===NOWM){b.classList.add('now');const g=document.createElement('span');g.className='gs-tag';g.textContent='This month';b.appendChild(g)}
+      b.addEventListener('click',e=>{e.preventDefault();e.stopPropagation();choose(i)});list.appendChild(b)});
+    list.addEventListener('click',e=>e.stopPropagation());
+    document.body.appendChild(list);list._nw=list.scrollWidth;list._nh=list.scrollHeight;place();
+    kb=s.selectedIndex;const sb=list.children[kb];if(sb){list.scrollTop=sb.offsetTop-list.clientHeight/2+sb.offsetHeight/2}}
+  // Letak senarai di bawah (atau atas) select; dipanggil semula bila page scroll / saiz berubah
+  function place(){if(!list||!cur)return;const s=cur;
+    const r=s.getBoundingClientRect(),vw=innerWidth,vh=innerHeight,below=vh-r.bottom-12,above=r.top-12;
+    const w=Math.min(Math.max(r.width,list._nw+4,220),vw-24);list.style.width=w+'px';
+    let left=Math.min(Math.max(12,r.left),vw-12-w);list.style.left=left+'px';
+    const need=Math.min(list._nh,340);list.classList.remove('up');
+    if(below<need&&above>below){const h=Math.min(need,above);list.style.maxHeight=h+'px';list.style.top=(r.top-6-h)+'px';list.classList.add('up')}
+    else{const h=Math.max(120,Math.min(need,below));list.style.maxHeight=h+'px';list.style.top=(r.bottom+6)+'px'}}
+  // Buka: tap/klik pada kawasan select (telefon: select tak terima sentuhan, jadi kita semak kedudukan)
+  document.addEventListener('mousedown',e=>{if(e.target.closest&&e.target.closest('select.gs-on'))e.preventDefault()},true);
+  document.addEventListener('click',e=>{
+    if(list&&list.contains(e.target))return;
+    let s=(e.target.closest&&e.target.closest('select.gs-on'))||hitSelect(e.clientX,e.clientY);
+    // Tekan tulisan label (cth "Camera") pun buka dropdown kaca, bukan picker asal iPhone
+    if(!s){const lab=e.target.closest&&e.target.closest('label');if(lab&&lab.control&&lab.control.matches('select.gs-on'))s=lab.control}
+    if(!s||s.disabled)return;
+    e.preventDefault();e.stopPropagation();
+    if(supp!==undefined){const x=supp;supp=undefined;if(x===s)return} // tap pada select yang baru ditutup = tutup sahaja
+    if(cur===s){close(false);return}
+    open(s)},true);
+  // Tutup bila tekan di luar / scroll page / tukar saiz
+  document.addEventListener('pointerdown',e=>{if(list&&!list.contains(e.target)){const was=cur,s=(e.target.closest&&e.target.closest('select.gs-on'))||hitSelect(e.clientX,e.clientY);close(false);supp=(s&&s===was)?s:null}else supp=undefined},true);
+  // Scroll / resize (cth toolbar iPhone naik turun): ikut kedudukan select; tutup hanya bila select hilang dari skrin
+  const follow=e=>{if(!list)return;if(e&&e.target instanceof Node&&list.contains(e.target))return;const s=cur;if(!s||!s.isConnected){close(false);return}
+    const r=s.getBoundingClientRect(),vh=Math.max(innerHeight,document.documentElement.clientHeight);if(!visible(r)||r.bottom<-40||r.top>vh+40){close(false);return}place()};
+  window.addEventListener('scroll',follow,true);window.addEventListener('resize',follow);
+  // Papan kekunci
+  document.addEventListener('keydown',e=>{
+    if(list){const n=list.children.length;
+      if(e.key==='Escape'){e.preventDefault();close(true)}
+      else if(e.key==='ArrowDown'){e.preventDefault();kb=Math.min(n-1,kb+1);mark()}
+      else if(e.key==='ArrowUp'){e.preventDefault();kb=Math.max(0,kb-1);mark()}
+      else if(e.key==='Enter'||e.key===' '){e.preventDefault();if(kb>=0)choose(kb)}
+      else if(e.key==='Tab')close(false);
+      return}
+    const s=document.activeElement;if(s&&s.matches&&s.matches('select.gs-on')&&!s.disabled&&['Enter',' ','ArrowDown','ArrowUp'].includes(e.key)){e.preventDefault();open(s);mark()}},true);
+})();
+</script>
+
+
+</body></html>
