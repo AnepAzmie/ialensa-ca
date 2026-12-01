@@ -198,19 +198,19 @@ body.guest .bar .in{margin-bottom:84px} /* elak notis "Sign in" platform tindih 
 
 <div class="bgfx" aria-hidden="true"><i class="o1"></i><i class="o2"></i><i class="o3"></i></div>
 <main class="wrap">
-  <button class="catbtn glass" id="catbtn" aria-label="Lihat kamera dan harga"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="long">Cameras &amp; Rates</span><span class="short">Rates</span></button>
+  <button class="catbtn glass" id="catbtn" aria-label="View cameras and rates"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M4 8h3l2-3h6l2 3h3v11H4z"/><circle cx="12" cy="13" r="3.5"/></svg><span class="long">Cameras &amp; Rates</span><span class="short">Rates</span></button>
   <div class="ownbar"><button class="catbtn glass" id="synctally" style="display:none" aria-label="Sync Tally"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 12a9 9 0 0 1 15-6.7L21 8M21 3v5h-5M21 12a9 9 0 0 1-15 6.7L3 16M3 21v-5h5"/></svg><span class="long">Sync Tally</span><span class="short">Sync</span></button><button class="catbtn glass" id="selfbook" style="display:none" aria-label="Self Book"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8"><rect x="4" y="5" width="16" height="15" rx="2"/><path d="M4 10h16M9 3v4M15 3v4M10 15h4"/></svg><span class="long">Self Book</span><span class="short">Self Book</span></button></div>
   <img class="logo" src="logo-ialensa.png" alt="ia.lensa">
   <div class="eyebrow">CAMERA AVAILABILITY</div>
   <h1>Pick a camera</h1>
   <div class="hint">Tap a camera to see its calendar</div>
-  <div class="chips" id="chips" aria-label="Pilih kamera"></div>
+  <div class="chips" id="chips" aria-label="Choose camera"></div>
   <div class="calsec" id="calsec">
   <h2 id="mtitle">&nbsp;</h2>
   <div class="camname" id="camname"></div>
-  <div class="seg glass" id="seg" role="tablist" aria-label="Pilih bulan"></div>
+  <div class="seg glass" id="seg" role="tablist" aria-label="Choose month"></div>
   <div class="legend"><span class="lp glass"><span class="dot d-ok"></span>AVAILABLE</span><span class="lp glass"><span class="dot d-bk"></span>BOOKED</span><span class="lp glass"><span class="dot d-na"></span>UNAVAILABLE</span><span class="lp glass" id="legsb" hidden><span class="dot d-sb"></span>SELF BOOK</span></div>
-  <section class="panel glass" aria-label="Kalendar">
+  <section class="panel glass" aria-label="Calendar">
     <div class="dh"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div>
     <div class="grid" id="grid"></div>
   </section>
@@ -315,9 +315,9 @@ function closeCam(){filt='';selA='';selB='';combo=1;ptime='';document.getElement
 async function doBlock(){
   if(!DB||!filt||!selA)return;
   const end=selB||selA;
-  try{await DB.collection('bookings').doc('self-'+filt+'-'+end).set({model:filt,start:selA,end,selfBook:true})}catch(e){toast('Gagal block');return}
+  try{await DB.collection('bookings').doc('self-'+filt+'-'+end).set({model:filt,start:selA,end,selfBook:true})}catch(e){toast('Could not block dates');return}
   sbPush({model:filt,start:selA,end},false);
-  selA='';selB='';ptime='';toast('Diblock dalam Camera Availability');render()
+  selA='';selB='';ptime='';toast('Blocked in Camera Availability');render()
 }
 function openSelfBook(){
   const host=document.getElementById('sheet-host');
@@ -358,7 +358,7 @@ async function cancelBooking(camId,ds){
   if(!confirm('Batalkan tempahan '+camId+' ('+ds+')?\nIni padam dari Camera Availability sahaja — HQ tak terjejas.'))return;
   for(const id of ids){try{await DB.collection('bookings').doc(id).delete()}catch(e){}}
   hits.filter(r=>r.selfBook).forEach(r=>sbPush(r,true));
-  toast('Dibatalkan dari Camera Availability')
+  toast('Cancelled from Camera Availability')
 }
 function pick(ds){const s0=st(filt,ds);if(OWNER&&(s0==='bk'||s0==='sb')){cancelBooking(filt,ds);return}
   const ok=s0==='ok';
