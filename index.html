@@ -434,7 +434,7 @@ setTimeout(buildCat,2500);
 render();
 // Data tempahan. Sumber utama: Google Apps Script (Tally + Sheet Self Book, kemas kini hampir serta-merta).
 // Sandaran: data.json (dikemas GitHub Action). Isi API di bawah dengan URL web app (...script.google.com/macros/s/.../exec).
-const API='';
+const API='https://script.google.com/macros/s/AKfycbzHuf7H4HfnI09jLdNfbl_JH5UpJtlABkrw7_u9Eml4jWCtwBJh3ma_J-_KeElxGoY/exec';
 async function getJson(u){const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
 async function loadData(){let d=null;
   if(API){try{const j=await getJson(API);if(j&&Array.isArray(j.booked)&&Array.isArray(j.selfb))d={booked:j.booked,selfb:j.selfb,blocked:DATA.blocked||[],updated:j.updated}}catch(e){}}
