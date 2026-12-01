@@ -442,7 +442,7 @@ async function loadData(){let d=null;
   if(!d)return;
   const k=JSON.stringify([d.booked,d.selfb,d.blocked]);if(k===loadData.k)return;loadData.k=k;
   DATA.booked=d.booked;DATA.selfb=d.selfb;DATA.blocked=d.blocked;DATA.updated=d.updated;render()}
-loadData();setInterval(loadData,API?15000:60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadData()});
+loadData();setInterval(()=>{if(document.visibilityState==='visible')loadData()},API?5000:60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadData()});
 })();
 </script>
 <style>

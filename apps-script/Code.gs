@@ -4,16 +4,28 @@
  * Hanya model + tarikh. Tiada nama/telefon/IC. Tally API key disimpan dalam Script Properties (TALLY_API_KEY).
  */
 const FORMS = { R10: 'woP78M', R50B: 'wbQ8M0', R50BR: 'wLA412', M50: 'w4yka5', P3: 'nrxPEo', NANO: 'ODvLMa' };
-const TALLY_CACHE_SEC = 45; // had kuota UrlFetch percuma 20,000/hari: 6 form x (86400/45) = ~11,500
+const TALLY_CACHE_SEC = 120;  // sandaran jika webhook Tally terlepas (padam/ubah submission tak hantar webhook). 6 form x 720 = ~4,300 panggilan/hari
+const RESP_CACHE_SEC = 3;     // gabung banyak client dalam 3 saat jadi satu pengiraan
+
+// Tally webhook (Form submitted) memanggil URL ini dengan POST: kosongkan cache supaya tempahan baharu muncul serta-merta
+function doPost() {
+  const cache = CacheService.getScriptCache();
+  cache.remove('booked'); cache.remove('resp');
+  return ContentService.createTextOutput('ok');
+}
 
 function doGet() {
+  const cache = CacheService.getScriptCache(), hit = cache.get('resp');
+  if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
   const today = Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
   const out = {
     updated: Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', "yyyy-MM-dd'T'HH:mm:ss"),
     booked: tallyBooked_(today),
     selfb: selfBook_(today),
   };
-  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON);
+  const txt = JSON.stringify(out);
+  cache.put('resp', txt, RESP_CACHE_SEC);
+  return ContentService.createTextOutput(txt).setMimeType(ContentService.MimeType.JSON);
 }
 
 // Tempahan Tally (di-cache 45 saat; kalau Tally gagal, guna data baik terakhir)
