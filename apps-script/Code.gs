@@ -18,10 +18,12 @@ function doGet() {
   const cache = CacheService.getScriptCache(), hit = cache.get('resp');
   if (hit) return ContentService.createTextOutput(hit).setMimeType(ContentService.MimeType.JSON);
   const today = Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', 'yyyy-MM-dd');
+  const sb = selfBook_(today);
   const out = {
     updated: Utilities.formatDate(new Date(), 'Asia/Kuala_Lumpur', "yyyy-MM-dd'T'HH:mm:ss"),
     booked: tallyBooked_(today),
-    selfb: selfBook_(today),
+    selfb: sb.live,
+    selfbDel: sb.del, // Self Book yang dibatalkan (untuk HQ buang)
   };
   const txt = JSON.stringify(out);
   cache.put('resp', txt, RESP_CACHE_SEC);
@@ -69,14 +71,19 @@ function pullForm_(formId, key, today) {
 }
 
 // Self Book: baca terus Sheet (tiada cache), baris terakhir bagi id yang sama menang, "del" = batal
+// Pulangkan {live: [[model,start,end]...], del: [[model,start,end]...]} (hanya yang belum tamat)
 function selfBook_(today) {
   const vals = SpreadsheetApp.getActiveSpreadsheet().getSheets()[0].getRange('A:A').getValues();
   const m = {};
   vals.forEach(function (row) {
     try { const o = JSON.parse(row[0]); if (o && o.id) m[o.id] = o; } catch (e) {}
   });
-  return Object.keys(m).map(function (k) { return m[k]; })
-    .filter(function (o) { return !o.del && o.model && o.start && o.end && o.end >= today; })
-    .map(function (o) { return [o.model, o.start, o.end]; })
-    .sort(function (a, b) { return (a[0] + a[1] + a[2]).localeCompare(b[0] + b[1] + b[2]); });
+  const all = Object.keys(m).map(function (k) { return m[k]; })
+    .filter(function (o) { return o.model && o.start && o.end && o.end >= today; });
+  const cmp = function (a, b) { return (a[0] + a[1] + a[2]).localeCompare(b[0] + b[1] + b[2]); };
+  const tri = function (o) { return [o.model, o.start, o.end]; };
+  return {
+    live: all.filter(function (o) { return !o.del; }).map(tri).sort(cmp),
+    del: all.filter(function (o) { return o.del; }).map(tri).sort(cmp),
+  };
 }
