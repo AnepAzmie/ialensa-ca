@@ -79,6 +79,7 @@ h1{margin:8px 0 0;font-size:clamp(40px,11vw,84px);font-weight:800;letter-spacing
 .cell.f-ok{background:rgba(94,240,143,.14);border-color:rgba(94,240,143,.35)}.cell.f-ok .badge{color:var(--ok);background:rgba(94,240,143,.14)}
 .cell.f-bk{background:rgba(255,107,129,.14);border-color:rgba(255,107,129,.35)}.cell.f-bk .badge{color:var(--bk);background:rgba(255,107,129,.16)}
 .cell.f-na .badge{color:var(--faint)}
+.cell.f-ld{opacity:.45;cursor:progress}
 .cell.inr{background:rgba(255,197,107,.22);border-color:rgba(255,197,107,.55)}.cell.inr .badge{color:#ffe2b0;background:rgba(255,197,107,.2)}
 .cell.sel{background:#fff;border-color:#fff;box-shadow:0 0 0 3px rgba(255,255,255,.15),0 0 26px rgba(255,197,107,.55)}.cell.sel .n{color:#2a0a16}.cell.sel .badge{color:#2a0a16;background:rgba(42,10,22,.08)}
 .pickhint{margin-top:12px;font-size:13px;color:var(--muted);text-align:center}
@@ -214,6 +215,7 @@ body.guest .bar .in{margin-bottom:84px} /* elak notis "Sign in" platform tindih 
     <div class="dh"><div>SUN</div><div>MON</div><div>TUE</div><div>WED</div><div>THU</div><div>FRI</div><div>SAT</div></div>
     <div class="grid" id="grid"></div>
   </section>
+  <div class="pickhint" id="ldmsg" role="status" hidden></div>
   <div class="pickhint">Tap your pickup date, then your return date. 1 day = 24 hours.</div>
   </div>
   <div class="foot">
@@ -246,7 +248,8 @@ const inBlk=(id,ds)=>DATA.blocked.some(r=>r[0]===id&&r[1]<=ds&&ds<=r[2]);
 const inBk=(id,ds)=>DATA.booked.some(r=>r[0]===id&&r[1]<=ds&&ds<=r[2]);
 const inSb=(id,ds)=>(DATA.selfb||[]).some(r=>r[0]===id&&r[1]<=ds&&ds<=r[2]);
 // Self Book: owner nampak ungu 'sb', client nampak merah 'bk' macam tempahan biasa
-const st=(id,ds)=>ds<T?'na':inBlk(id,ds)?'na':inSb(id,ds)?(OWNER?'sb':'bk'):inBk(id,ds)?'bk':'ok';
+let READY=false;const T0=Date.now(); // READY = data terkini sudah diterima; sebelum itu jangan tunjuk tarikh kosong/penuh (elak double booking)
+const st=(id,ds)=>ds<T?'na':!READY?'ld':inBlk(id,ds)?'na':inSb(id,ds)?(OWNER?'sb':'bk'):inBk(id,ds)?'bk':'ok';
 // Julat baru [X,Y] bertembung jika bertindih (termasuk hari ambil & pulang) dengan tempahan / self book
 const clash=(id,X,Y)=>[...DATA.booked,...DATA.blocked,...(DATA.selfb||[])].some(r=>r[0]===id&&X<=r[2]&&r[1]<=Y);
 const t0=parse(T);const months=[];{let d=new Date(t0.getFullYear(),t0.getMonth(),1);while(months.length<18){months.push(ymd(d).slice(0,7));d=new Date(d.getFullYear(),d.getMonth()+1,1)}} // rolling 18 bulan dari hari ini, auto masuk tahun baru
@@ -304,8 +307,8 @@ function render(){
     if(inM){const s=past?'na':st(filt,ds);cls+=' f-'+s;
       let lab=s==='ok'?'Available':s==='sb'?'Self Book':'Booked';
       if(ds===selA){cls+=' sel';lab='Pickup'}else if(selB&&ds===selB){cls+=' sel';lab='Return'}else if(selB&&ds>selA&&ds<selB)cls+=' inr';
-      inner=s==='na'?'':`<span class="badge">${lab}</span>`;
-      if(s!=='na')attr=`data-d="${ds}" aria-pressed="${cls.includes(' sel')||cls.includes(' inr')}"`}
+      inner=(s==='na'||s==='ld')?'':`<span class="badge">${lab}</span>`;
+      if(s!=='na'&&s!=='ld')attr=`data-d="${ds}" aria-pressed="${cls.includes(' sel')||cls.includes(' inr')}"`}
     h+=`<button class="${cls}" ${attr} aria-label="${ds}"><span class="n">${d.getDate()}</span>${inner}</button>`}
   document.getElementById('grid').innerHTML=h;bar();
 }
@@ -360,7 +363,7 @@ async function cancelBooking(camId,ds){
   hits.filter(r=>r.selfBook).forEach(r=>sbPush(r,true));
   toast('Cancelled from Camera Availability')
 }
-function pick(ds){const s0=st(filt,ds);if(OWNER&&(s0==='bk'||s0==='sb')){cancelBooking(filt,ds);return}
+function pick(ds){if(!READY){toast('Loading the latest availability…');return}const s0=st(filt,ds);if(OWNER&&(s0==='bk'||s0==='sb')){cancelBooking(filt,ds);return}
   const ok=s0==='ok';
   if(!selA||selB||ds<selA){if(!ok){toast('This date is already booked.');return}selA=ds;selB='';}
   else if(ds===selA){selA='';}
@@ -438,10 +441,14 @@ const API='https://script.google.com/macros/s/AKfycbzHuf7H4HfnI09jLdNfbl_JH5UpJt
 async function getJson(u){const r=await fetch(u+(u.includes('?')?'&':'?')+'t='+Date.now(),{cache:'no-store'});if(!r.ok)throw 0;return r.json()}
 async function loadData(){let d=null;
   if(API){try{const j=await getJson(API);if(j&&Array.isArray(j.booked)&&Array.isArray(j.selfb))d={booked:j.booked,selfb:j.selfb,blocked:DATA.blocked||[],updated:j.updated}}catch(e){}}
-  if(!d){try{const j=await getJson('data.json');if(j&&Array.isArray(j.booked))d={booked:j.booked,selfb:j.selfb||[],blocked:j.blocked||[],updated:j.updated}}catch(e){}}
+  if(!d){try{const j=await getJson('data.json');if(j&&Array.isArray(j.booked)&&Date.now()-Date.parse(String(j.updated)+':00+08:00')<7200000)d={booked:j.booked,selfb:j.selfb||[],blocked:j.blocked||[],updated:j.updated}}catch(e){}}
   if(!d)return;
-  const k=JSON.stringify([d.booked,d.selfb,d.blocked]);if(k===loadData.k)return;loadData.k=k;
-  DATA.booked=d.booked;DATA.selfb=d.selfb;DATA.blocked=d.blocked;DATA.updated=d.updated;render()}
+  const k=JSON.stringify([d.booked,d.selfb,d.blocked]);if(k===loadData.k){if(!READY){READY=true;ldMsg();render()}return}loadData.k=k;
+  DATA.booked=d.booked;DATA.selfb=d.selfb;DATA.blocked=d.blocked;DATA.updated=d.updated;READY=true;ldMsg();render()}
+function ldMsg(){const m=document.getElementById('ldmsg');if(!m)return;
+  if(READY){m.hidden=true;return}
+  m.hidden=false;m.textContent=Date.now()-T0>8000?'Could not load the latest availability. Check your connection, or WhatsApp us to confirm dates.':'Loading the latest availability…'}
+setInterval(ldMsg,1000);ldMsg();
 loadData();setInterval(()=>{if(document.visibilityState==='visible')loadData()},API?2000:60000);document.addEventListener('visibilitychange',()=>{if(document.visibilityState==='visible')loadData()});
 })();
 </script>
