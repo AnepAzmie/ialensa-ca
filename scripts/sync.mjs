@@ -2,7 +2,7 @@
 import fs from 'node:fs';
 const KEY = process.env.TALLY_API_KEY;
 if (!KEY) { console.error('TALLY_API_KEY tiada'); process.exit(1); }
-const FORMS = { R10: 'woP78M', R50B: 'wbQ8M0', R50BR: 'wLA412', M50: 'w4yka5', P3: 'nrxPEo', NANO: 'ODvLMa' };
+const FORMS = { R10: 'woP78M', R50B: 'wbQ8M0', R50BR: 'wLA412', M50: 'w4yka5', P3: 'nrxPEo' };
 const today = new Date(Date.now() + 8 * 3600e3).toISOString().slice(0, 10); // waktu Malaysia
 const FILE = 'data.json';
 let prev; try { prev = JSON.parse(fs.readFileSync(FILE, 'utf8')); } catch (_) { prev = { booked: [], selfb: [], blocked: [] }; console.error('data.json rosak, dibina semula'); }

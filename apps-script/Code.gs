@@ -10,7 +10,7 @@
  * Tally API key: Script Property TALLY_API_KEY. Tiada nama/telefon/IC disimpan atau dihantar keluar.
  * Pasang pencetus sekali sahaja: jalankan fungsi setupTriggers().
  */
-const FORMS = { R10: 'woP78M', R50B: 'wbQ8M0', R50BR: 'wLA412', M50: 'w4yka5', P3: 'nrxPEo', NANO: 'ODvLMa' };
+const FORMS = { R10: 'woP78M', R50B: 'wbQ8M0', R50BR: 'wLA412', M50: 'w4yka5', P3: 'nrxPEo' };
 const TALLY_CACHE_SEC = 120;   // cache Tally (pencetus tiap minit + webhook memanaskannya)
 const RESP_CACHE_SEC = 1;      // gabung banyak client dalam 1 saat jadi satu pengiraan
 const TAB_SNAP = 'snapshot';   // sel A1 = snapshot JSON
