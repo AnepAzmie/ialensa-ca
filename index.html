@@ -40,8 +40,8 @@ h1{margin:8px 0 0;font-size:clamp(40px,11vw,84px);font-weight:800;letter-spacing
 .seg button{scroll-snap-align:center;flex:none;appearance:none;border:0;background:transparent;color:var(--muted);font:600 14px var(--f);padding:9px 16px;border-radius:999px;cursor:pointer;white-space:nowrap}
 .seg button.on{background:rgba(255,255,255,.92);color:#2a0a16}
 .hint{margin-top:10px;font-size:14px;color:var(--muted);text-align:center}
-.chips{margin-top:22px;width:100%;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (min-width:640px){.chips{grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}}
+.chips{margin-top:22px;width:100%;display:flex;flex-wrap:wrap;justify-content:center;gap:10px;--n:2}.chips .chip{flex:0 0 calc((100% - (var(--n) - 1)*var(--g,10px))/var(--n))}
+@media (min-width:640px){.chips{--n:3;--g:12px;gap:12px}}
 .chip{appearance:none;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;min-height:76px;padding:12px 10px;
   font:600 15px var(--f);color:var(--ink);background:linear-gradient(160deg,var(--glass-hi),rgba(255,255,255,.04));border:1px solid var(--edge);border-radius:20px;cursor:pointer;text-align:center;
   -webkit-backdrop-filter:blur(20px);backdrop-filter:blur(20px);transition:box-shadow .25s,background .25s,color .25s,transform .15s}
@@ -114,7 +114,7 @@ body.guest .bar .in{margin-bottom:84px} /* elak notis "Sign in" platform tindih 
 .toast{position:fixed;left:50%;top:18px;z-index:30;transform:translate(-50%,-20px);opacity:0;transition:.3s;background:rgba(255,107,129,.95);color:#fff;font:600 13px var(--f);padding:10px 16px;border-radius:999px;pointer-events:none;box-shadow:0 10px 30px rgba(0,0,0,.4);max-width:90vw;text-align:center}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 @media (max-width:639px){
-  .chips{margin-top:16px;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .chips{margin-top:16px;--n:3;--g:8px;gap:8px}
   .chip{min-height:50px;padding:7px 4px;gap:1px;font-size:13px;line-height:1.2;border-radius:14px}
   .chip small{font-size:9px;letter-spacing:.14em}
   .panel{padding:8px;border-radius:22px}.dh,.grid{gap:4px}.dh div{font-size:10px;letter-spacing:.06em;padding:6px 0 8px}
